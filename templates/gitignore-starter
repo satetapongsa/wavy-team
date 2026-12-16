@@ -1,0 +1,33 @@
+# Wavy Team starter .gitignore: merge into your project's .gitignore
+
+# Secrets (never commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+service-account*.json
+.claude/settings.local.json
+
+# Dependencies
+node_modules/
+.venv/
+venv/
+__pycache__/
+
+# Build output
+.next/
+dist/
+build/
+out/
+.vercel/
+.wrangler/
+coverage/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+*.log
