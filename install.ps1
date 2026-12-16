@@ -1,7 +1,7 @@
 # Install wavy-team on Windows.
-#   powershell -ExecutionPolicy Bypass -File install.ps1            -> all projects
-#   powershell -ExecutionPolicy Bypass -File install.ps1 -Project   -> this project only
-#   powershell -ExecutionPolicy Bypass -File install.ps1 -Zip       -> build wavy-team.zip for claude.ai
+# powershell -ExecutionPolicy Bypass -File install.ps1            -> all projects
+# powershell -ExecutionPolicy Bypass -File install.ps1 -Project   -> this project only
+# powershell -ExecutionPolicy Bypass -File install.ps1 -Zip       -> build wavy-team.zip for claude.ai
 param([switch]$Project, [switch]$Zip)
 $ErrorActionPreference = 'Stop'
 $src = $PSScriptRoot

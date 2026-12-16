@@ -20,8 +20,8 @@ powershell -ExecutionPolicy Bypass -File install.ps1
 
 **Claude Code on macOS / Linux / Git Bash**
 ```bash
-bash install.sh            # all projects
-bash install.sh --project  # this project only
+bash install.sh # all projects
+bash install.sh --project # this project only
 ```
 
 **claude.ai**: build a zip (`bash install.sh --zip` or `install.ps1 -Zip`), then upload it at Settings > Capabilities > Skills.

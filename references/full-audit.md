@@ -16,7 +16,7 @@ Run by QA Tester and Code Reviewer as separate roles (sub-agents when available)
 
 ## Rules
 - Anything that could not be run (no browser, no database, no staging) goes under **Not tested**, with the reason.
-- Every finding: severity (🔴 Critical, 🟠 High, 🟡 Medium, 🔵 Low), `file:line`, problem, fix.
+- Every finding: severity (Critical, High, Medium, Low), `file:line`, problem, fix.
 - Fix without changing existing behaviour: add a regression test first, then fix.
 - After fixing, re-run the failed checks and then the whole suite once.
 - Stay inside the user's own app and local or staging hosts. Do not attack third-party systems.
@@ -24,7 +24,7 @@ Run by QA Tester and Code Reviewer as separate roles (sub-agents when available)
 ## Report format
 ```
 ## Audit result
-✅ Passed (with evidence): ...
-❌ Failed (severity, fix, status after fix): ...
-⚪ Not tested (reason): ...
+Passed (with evidence): ...
+Failed (severity, fix, status after fix): ...
+Not tested (reason): ...
 ```

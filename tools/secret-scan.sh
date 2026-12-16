@@ -3,9 +3,9 @@
 # Blocks a commit when staged changes contain secrets (API keys, tokens, private keys), .env files,
 # or newly added AI-tool files (.claude/, CLAUDE.md, .cursor/, AGENTS.md, GEMINI.md, .wavy-team/ ...).
 # Allow AI-tool files once on purpose:  WAVY_ALLOW_AI_FILES=1 git commit ...
-#   As a git hook:  .git/hooks/pre-commit
-#   By hand:        bash secret-scan.sh           (scans staged changes)
-#                   bash secret-scan.sh --all     (scans every tracked file)
+# As a git hook:  .git/hooks/pre-commit
+# By hand:        bash secret-scan.sh           (scans staged changes)
+# bash secret-scan.sh --all     (scans every tracked file)
 # Skip once, only if you are sure it is a false alarm:  git commit --no-verify
 set -uo pipefail
 
@@ -38,7 +38,7 @@ while IFS= read -r f; do
   base="$(basename "$f")"
   if [[ "$base" =~ ^\.env(\..+)?$ && ! "$base" =~ \.(example|sample|template)$ ]] \
      || [[ "$base" =~ \.(pem|key|p12|pfx)$ ]] || [[ "$base" == "credentials.json" ]] || [[ "$base" =~ ^service-account.*\.json$ ]]; then
-    echo "[wavy-team] 🔴 secret file staged: $f" >&2
+    echo "[wavy-team]  secret file staged: $f" >&2
     found=1
   fi
 done <<< "$files"
@@ -48,7 +48,7 @@ AI_PATHS='(^|/)(\.claude/|CLAUDE\.md$|\.cursor/|\.cursorrules$|\.windsurf/|\.win
 if [[ "${1:-}" != "--all" && -z "${WAVY_ALLOW_AI_FILES:-}" ]]; then
   ai_files="$(git diff --cached --name-only --diff-filter=A | grep -E "$AI_PATHS" || true)"
   if [[ -n "$ai_files" ]]; then
-    echo "[wavy-team] 🔴 AI-tool files staged (keep them out of your history):" >&2
+    echo "[wavy-team]  AI-tool files staged (keep them out of your history):" >&2
     echo "$ai_files" | sed 's/^/  /' >&2
     echo "[wavy-team]    Unstage: git restore --staged <file>   Keep on purpose: WAVY_ALLOW_AI_FILES=1 git commit ..." >&2
     found=1
@@ -64,7 +64,7 @@ else
     | grep -E "$REGEX" || true)"
 fi
 if [[ -n "$hits" ]]; then
-  echo "[wavy-team] 🔴 possible secrets in staged changes:" >&2
+  echo "[wavy-team]  possible secrets in staged changes:" >&2
   echo "$hits" | sed -E 's/(.{0,80}).*/  \1.../' >&2
   found=1
 fi

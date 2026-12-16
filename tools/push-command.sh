@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # wavy-team tool: prints the exact command the USER should run to push. It never pushes.
-#   bash push-command.sh
+# bash push-command.sh
 set -uo pipefail
 
 git rev-parse --git-dir >/dev/null 2>&1 || { echo "Not a git repository. Run: git init"; exit 2; }
@@ -16,7 +16,7 @@ fi
 remote="$(git config --get "branch.$branch.remote" 2>/dev/null || true)"
 [[ -n "$remote" ]] || remote="$(git remote | head -n1)"
 
-echo "▶️  Run this in your own terminal:"
+echo "  Run this in your own terminal:"
 echo
 if [[ -z "$remote" ]]; then
   echo "  # 1) Create an empty repo on https://github.com/new (do not add a README)"

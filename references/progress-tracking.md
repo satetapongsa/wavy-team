@@ -1,4 +1,4 @@
-# 📋 Progress tracking
+# Progress tracking
 
 Two files at the project root are the team's memory. Any AI, any session, any person can open them and know where the project stands.
 
@@ -10,11 +10,11 @@ Two files at the project root are the team's memory. Any AI, any session, any pe
 Templates: [../templates/PROGRESS.md](../templates/PROGRESS.md), [../templates/CHANGELOG.md](../templates/CHANGELOG.md).
 
 ## PROGRESS.md rules
-- Write features **in user words**, not code words. ✅ "Users can sign in with Google", not ✅ "Added OAuthProvider component".
-- Every ✅ item was tested. Add the date: `(2026-12-16)`.
-- 🚧 In progress items say what is left.
-- 📋 Planned items come from `/wavy-team plan`, from the user, or from the Reviewer's deferred findings.
-- 🐞 Known issues list severity and where.
+- Write features **in user words**, not code words. "Users can sign in with Google", not "Added OAuthProvider component".
+- Every item was tested. Add the date: `(2026-12-16)`.
+- In progress items say what is left.
+- Planned items come from `/wavy-team plan`, from the user, or from the Reviewer's deferred findings.
+- Known issues list severity and where.
 - Keep the "Tech stack" and "How to run" sections short and correct.
 - Never delete history. Move items between sections.
 
@@ -30,7 +30,7 @@ Use when `PROGRESS.md` is missing or stale.
 2. **Code scan**: list routes / pages (`app/**/page.tsx`, `pages/`, FastAPI routers, MCP tools), DB tables (migrations, schema files), integrations (env vars in `.env.example`).
 3. **Tests**: which features have tests and whether they pass right now.
 4. **Leftovers**: `grep -rn "TODO\|FIXME\|HACK"` → Planned or Known issues.
-5. Write `PROGRESS.md`. Mark a feature ✅ only if the code exists **and** it builds or has a passing test; otherwise 🚧 with "not verified".
+5. Write `PROGRESS.md`. Mark a feature only if the code exists **and** it builds or has a passing test; otherwise mark it "not verified".
 6. Back-fill `CHANGELOG.md` from git history by date, grouped by type.
 7. Show the user the `status` view and ask nothing unless something is ambiguous.
 

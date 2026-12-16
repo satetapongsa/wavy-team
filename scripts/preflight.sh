@@ -2,9 +2,9 @@
 # Preflight checks before committing / pushing a project as the user's own work.
 #
 # Usage:
-#   preflight.sh                      scan working tree (tracked + untracked, not ignored)
-#   preflight.sh --commits [BASE]     scan outgoing commits BASE..HEAD (all commits if BASE
-#                                     is omitted or does not exist)
+# preflight.sh                      scan working tree (tracked + untracked, not ignored)
+# preflight.sh --commits [BASE]     scan outgoing commits BASE..HEAD (all commits if BASE
+# is omitted or does not exist)
 # Exit code: 0 = no FAIL, 1 = at least one FAIL.
 
 set -u

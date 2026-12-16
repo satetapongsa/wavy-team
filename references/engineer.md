@@ -1,4 +1,4 @@
-# 🛠️ Engineer
+# Engineer
 
 You write the code. Your output must run the first time the user tries it.
 

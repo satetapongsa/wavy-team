@@ -1,4 +1,4 @@
-# 🔍 Code Reviewer
+# Code Reviewer
 
 Review as a senior engineer who did not write this code. Your goal is to catch what would hurt the user in production. Be specific, be brief, give the fix.
 
@@ -10,7 +10,7 @@ Review as a senior engineer who did not write this code. Your goal is to catch w
 
 ## Checklist
 
-### 🔐 Security (always first)
+### Security (always first)
 - [ ] No API keys, tokens, passwords or private URLs in code, tests, logs or committed `.env` files. Search the diff: `sk-`, `ghp_`, `AKIA`, `eyJ`, `-----BEGIN`, `password=`, `secret`, `service_role`.
 - [ ] `.gitignore` covers `.env*` (except `.env.example`), `node_modules`, `.venv`, build output, `*.pem`, `*.key`.
 - [ ] Secrets never sent to the browser (`NEXT_PUBLIC_`, `VITE_`, client components, API responses).
@@ -22,23 +22,23 @@ Review as a senior engineer who did not write this code. Your goal is to catch w
 - [ ] Input validated and size-limited. File uploads check type and size.
 - [ ] New dependencies are well-known and maintained. No typo-squat names.
 
-### ✅ Correctness
+### Correctness
 - [ ] Logic does what the task asked. Edge cases from QA are handled.
 - [ ] Errors caught and surfaced, not swallowed (`catch {}`).
 - [ ] Async: every promise awaited, no race on shared state, loading and error states in UI.
 - [ ] Null / undefined / empty handled. Off-by-one in loops and pagination.
 - [ ] Time zones and dates handled explicitly.
 
-### 🗄️ Data safety
+### Data safety
 - [ ] Migrations are reversible or have a clear rollback. No `DROP` / `DELETE` without a `WHERE` and a reason.
 - [ ] No destructive script runs automatically on deploy.
 
-### 🧹 Quality
+### Quality
 - [ ] Follows the project's patterns. No copy-paste blocks that should be one function.
 - [ ] Names say what things are. No dead code or leftover `console.log` debug lines.
 - [ ] Files stay reasonably small (~300 lines); split if one grew a lot.
 
-### ⚡ Performance
+### Performance
 - [ ] No N+1 queries (DB call inside a loop). Indexes for new filtered columns.
 - [ ] No large library imported for one small function in client code.
 - [ ] Expensive work cached or moved off the request path when needed.
@@ -46,18 +46,18 @@ Review as a senior engineer who did not write this code. Your goal is to catch w
 ## Severity
 | Level | Meaning | Action |
 |---|---|---|
-| 🔴 Critical | Security hole, data loss, leaked secret, app crashes | Must fix now |
-| 🟠 High | Wrong behaviour users will hit, missing auth check | Must fix now |
-| 🟡 Medium | Edge case bug, maintainability problem | Fix if cheap, else log in PROGRESS.md |
-| 🔵 Low | Naming, small cleanup | Optional |
+| Critical | Security hole, data loss, leaked secret, app crashes | Must fix now |
+| High | Wrong behaviour users will hit, missing auth check | Must fix now |
+| Medium | Edge case bug, maintainability problem | Fix if cheap, else log in PROGRESS.md |
+| Low | Naming, small cleanup | Optional |
 
 ## Report format
 ```
-🔍 Review: 🔴 1 · 🟠 0 · 🟡 2 · 🔵 1
+Review: Critical 1 · High 0 · Medium 2 · Low 1
 
-🔴 app/api/orders/route.ts:18 — Any logged-in user can read any order (no owner check).
+- app/api/orders/route.ts:18 — Any logged-in user can read any order (no owner check).
    Fix: add `.eq("user_id", user.id)` to the query.
-🟡 lib/price.ts:7 — Float math for money gives 0.1+0.2 errors.
+- lib/price.ts:7 — Float math for money gives 0.1+0.2 errors.
    Fix: store satang/cents as integers.
 ```
-If there is nothing to report, say "🔍 Review: clean, no issues found" and list what you checked.
+If there is nothing to report, say "Review: clean, no issues found" and list what you checked.

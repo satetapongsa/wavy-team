@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Install wavy-team.
-#   bash install.sh                 -> Claude Code, all projects (~/.claude/skills/wavy-team)
-#   bash install.sh --project       -> this project only (./.claude/skills/wavy-team)
-#   bash install.sh --hooks [dir]   -> install git hooks (pre-push) into a repo (default: .)
-#   bash install.sh --zip           -> build wavy-team.zip for claude.ai upload
+# bash install.sh                 -> Claude Code, all projects (~/.claude/skills/wavy-team)
+# bash install.sh --project       -> this project only (./.claude/skills/wavy-team)
+# bash install.sh --hooks [dir]   -> install git hooks (pre-push) into a repo (default: .)
+# bash install.sh --zip           -> build wavy-team.zip for claude.ai upload
 set -euo pipefail
 SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 mode="user"; hooks_dir=""
