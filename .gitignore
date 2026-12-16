@@ -1,0 +1,23 @@
+# Local development only: not part of the skill users install
+PROGRESS.md
+*.zip
+*.bak
+*.bak-*
+skills-backup/
+.wavy-team/
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+node_modules/
