@@ -10,6 +10,7 @@ A full dev team in one skill: **Lead, Engineer, QA Tester and Code Reviewer**, p
 - Safe Git: your git identity, small Conventional Commits, no `Co-Authored-By` or "Generated with" lines, no force-push.
 - **Agents never push.** The skill prints the push command for you. A pre-push hook blocks pushes started by an agent and pushes of commits with AI watermarks or secrets.
 - Secret scan before every commit.
+- Deep security review and a web discoverability (SEO / AEO / GEO) audit, each as its own command.
 
 ## Install
 
@@ -40,6 +41,8 @@ bash install.sh --hooks .
 | `/wavy-team status` | Show the project checklist. No code changes |
 | `/wavy-team sync` | Rebuild `PROGRESS.md` from code and git history |
 | `/wavy-team audit` | 8-area audit, then fix and re-test |
+| `/wavy-team security` | Deep security review: attack surface, vulnerability classes, scans, LLM-feature risks |
+| `/wavy-team seo` | Discoverability: robots, sitemap, structured data, SEO, AEO, GEO, AI-agent readiness |
 | `/wavy-team review` / `test` / `fix <bug>` / `plan <idea>` | Run one role at a time |
 | `/wavy-team publish <repo-url>` | Prepare commits and the remote, then print the push command |
 | `/wavy-team push` | Check unpushed commits, then print the push command (never pushes) |

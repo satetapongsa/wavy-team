@@ -1,6 +1,10 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- `security` command and references/security-deep.md
+- `seo` command and references/web-discovery.md (SEO, AEO, GEO, AI-agent readiness)
+- `.gitignore` keeping local-only files out of the published skill
 ### Changed
 - Document the sync workflow: edit in the project folder, commits refresh the installed skill
 ### Added
