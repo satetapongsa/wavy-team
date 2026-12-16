@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Added
+- `audit` command and references/full-audit.md (8-area QA checklist)
 ### Fixed
 - Installer now works when the skill folder is in use and keeps backups in `skills-backup`
 

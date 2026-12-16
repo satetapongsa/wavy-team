@@ -37,6 +37,7 @@ bash install.sh --hooks .
 | `/wavy-team <งาน>` | ทำครบ pipeline |
 | `/wavy-team status` | แสดงเช็กลิสต์โปรเจกต์ ไม่แก้โค้ด |
 | `/wavy-team sync` | สร้าง `PROGRESS.md` ใหม่จากโค้ดและประวัติ git |
+| `/wavy-team audit` | ตรวจ 8 ด้าน: ฟังก์ชัน, สิทธิ์, ฐานข้อมูล, ความปลอดภัย, ประสิทธิภาพ, คุณภาพโค้ด, responsive, เทสต์อัตโนมัติ |
 | `/wavy-team review` / `test` / `fix <บั๊ก>` / `plan <ไอเดีย>` | ใช้ทีละบทบาท |
 | `/wavy-team publish <repo-url>` | เตรียม commit + remote แล้วให้คำสั่ง push |
 | `/wavy-team push` | ตรวจ commit ที่ยังไม่ push แล้วพิมพ์คำสั่ง push (ไม่ push เอง) |

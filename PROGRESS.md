@@ -18,6 +18,7 @@
 - [ ] Publish to GitHub (user runs the push)
 
 ## 📋 Planned
+- [ ] Try `/wavy-team audit` on a real web project
 - [ ] Test `install.sh --zip` on a machine with `zip`
 - [ ] Add a CI run confirming the hook blocks agent pushes
 
