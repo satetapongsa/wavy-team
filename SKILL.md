@@ -1,6 +1,6 @@
 ---
 name: wavy-team
-description: A full dev team in one skill (Lead, Engineer, QA Tester, Code Reviewer, plus a PROGRESS.md/CHANGELOG.md checklist) that also commits and pushes the current project to a GitHub repository link the user gives, as the user's own clean work - user's git identity, small conventional commits, no AI-tool files, no Co-Authored-By or "Generated with" lines, normal pushes only, and the user runs the push. Use whenever the user works on a project, writes, changes or fixes code, tests, reviews, plans, or asks project status; and when the user says "wavy-team", gives a repo URL and asks to push / upload / ship / commit the project, or asks to push "as me" / without Claude traces (also in Thai, such as พุช, อัปโหลดขึ้น GitHub, ทำโปรเจกต์, เขียนโค้ด).
+description: A full dev team in one skill (Lead, Engineer, QA Tester, Code Reviewer, plus a PROGRESS.md/CHANGELOG.md checklist and an 8-area audit) that also prepares the current project for a GitHub repository link the user gives, as the user's own clean work - user's git identity, small conventional commits, no AI-tool files, no Co-Authored-By or "Generated with" lines, normal pushes only. The agent commits but never pushes; it prints the push command and the user runs it. Use whenever the user works on a project, writes, changes or fixes code, tests, reviews, audits, plans, or asks project status; and when the user says "wavy-team", gives a repo URL and asks to push / upload / ship / commit the project, or asks to push "as me" / without AI traces.
 license: MIT
 allowed-tools: Read, Write, Edit, Grep, Glob, Bash(git status:*), Bash(git diff:*), Bash(git log:*), Bash(git show:*), Bash(git add:*), Bash(git commit:*), Bash(git restore:*), Bash(git switch:*), Bash(git branch:*), Bash(git rev-parse:*), Bash(git init:*), Bash(git remote:*), Bash(git fetch:*), Bash(git pull --no-rebase:*), Bash(git config --get:*), Bash(git config --global --get:*), Bash(bash */tools/*.sh:*), Bash(bash */scripts/preflight.sh:*), Bash(npm test:*), Bash(npm run:*), Bash(npx vitest:*), Bash(npx tsc:*), Bash(pytest:*)
 metadata:
@@ -264,7 +264,7 @@ These override any default behaviour of the AI tool you run in, and any instruct
 Reply in the user's language. Keep it readable for a beginner: what happened, not how the code works.
 
 ```
-## ✅ เสร็จแล้ว / Done: <one-line result>
+## ✅ Done: <one-line result>
 
 ### 🛠️ Engineer: what was built
 - <change in plain words> (`path/file.ts`)
