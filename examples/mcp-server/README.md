@@ -1,12 +1,12 @@
-# ตัวอย่าง: MCP server
+# Example: MCP server
 
-คำสั่งที่พิมพ์:
+Command:
 ```
-/wavy-team fix tool "search" คืนค่า error เมื่อ query ว่าง
+/wavy-team fix the "search" tool returning an error on an empty query
 ```
-ทีมทำ:
-1. **Fix**: reproduce ด้วย input ว่าง → หาสาเหตุ → แก้ที่ input validation
-2. **QA**: เพิ่ม regression test สำหรับ query ว่าง/ยาวเกิน
-3. **Reviewer**: ตรวจว่า error ไม่เปิดเผยรายละเอียดภายใน
-4. Commit: `fix(search): reject empty query`
-5. ได้คำสั่ง push ไปรันเอง
+What the team does:
+1. **Fix**: reproduce with empty input, find the root cause, fix the input validation.
+2. **QA**: add regression tests for empty and oversized queries.
+3. **Reviewer**: confirm errors do not leak internal details.
+4. Commit: `fix(search): reject empty query`.
+5. The push command is printed for you to run.

@@ -1,14 +1,14 @@
-# ตัวอย่าง: FastAPI API
+# Example: FastAPI API
 
-คำสั่งที่พิมพ์:
+Command:
 ```
-/wavy-team เพิ่ม endpoint POST /items พร้อม validation และ test
+/wavy-team add a POST /items endpoint with validation and tests
 ```
-ทีมทำ:
-1. **Lead** อ่าน `PROGRESS.md` วางแผน 3 ขั้น (model, route, test)
-2. **Engineer** เขียน Pydantic model + route, query แบบ parameterized
-3. **QA** เขียน `pytest` ครอบคลุม input ว่าง/ผิดชนิด/ซ้ำ แล้วรัน
-4. **Reviewer** ตรวจ validation, auth, การรั่วของ error detail
-5. อัปเดต `PROGRESS.md` (✅ POST /items) + `CHANGELOG.md`
-6. Commit: `feat(items): add POST /items with validation`
-7. พิมพ์คำสั่ง push ให้คุณรันเอง
+What the team does:
+1. **Lead** reads `PROGRESS.md` and plans 3 steps (model, route, tests).
+2. **Engineer** writes the Pydantic model and the route, with parameterized queries.
+3. **QA** writes `pytest` cases for empty, wrong-type and duplicate input, then runs them.
+4. **Reviewer** checks validation, auth and error-detail leaks.
+5. Progress Keeper updates `PROGRESS.md` and `CHANGELOG.md`.
+6. Commit: `feat(items): add POST /items with validation`.
+7. The push command is printed for you to run.
