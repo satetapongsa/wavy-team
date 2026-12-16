@@ -13,6 +13,7 @@
 - [x] Bilingual README and two examples (2026-12-16)
 - [x] CI check for SKILL.md, scripts and links (2026-12-16)
 - [x] Installed v1.3.0 on this machine (2026-12-16)
+- [x] Auto-sync installed skill after each commit (local post-commit hook) (2026-12-16)
 
 ## 🚧 In progress
 - [ ] Publish to GitHub (user runs the push)

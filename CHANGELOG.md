@@ -1,6 +1,8 @@
 # Changelog
 
 ## [Unreleased]
+### Changed
+- Document the sync workflow: edit in the project folder, commits refresh the installed skill
 ### Added
 - `audit` command and references/full-audit.md (8-area QA checklist)
 ### Fixed
