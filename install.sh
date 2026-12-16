@@ -30,9 +30,11 @@ fi
 if [[ "$mode" == "project" ]]; then dest="./.claude/skills/wavy-team"; else dest="$HOME/.claude/skills/wavy-team"; fi
 if [[ "$SRC" -ef "$dest" ]]; then echo "Already installed at $dest"; exit 0; fi
 if [[ -e "$dest" ]]; then
-  bak="$dest.bak-$(date +%Y%m%d-%H%M%S)"; mv "$dest" "$bak"; echo "Backed up old copy to $bak"
+  bakroot="$(dirname "$(dirname "$dest")")/skills-backup"; mkdir -p "$bakroot"; bak="$bakroot/wavy-team.bak-$(date +%Y%m%d-%H%M%S)"; cp -R "$dest" "$bak"; echo "Backed up old copy to $bak"
 fi
 mkdir -p "$dest"
-for p in SKILL.md LICENSE references scripts templates tools; do cp -R "$SRC/$p" "$dest/"; done
+for p in SKILL.md LICENSE references scripts templates tools; do
+  if [[ -d "$SRC/$p" ]]; then mkdir -p "$dest/$p"; cp -R "$SRC/$p/." "$dest/$p/"; else cp "$SRC/$p" "$dest/"; fi
+done
 chmod +x "$dest"/tools/*.sh "$dest"/scripts/*.sh 2>/dev/null || true
 echo "Installed to $dest. Restart Claude, then type: /wavy-team status"
