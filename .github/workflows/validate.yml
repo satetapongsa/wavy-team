@@ -1,0 +1,21 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: SKILL.md frontmatter
+        run: |
+          head -1 SKILL.md | grep -qx -- '---'
+          grep -q '^name: wavy-team$' SKILL.md
+          grep -q '^description: .\+' SKILL.md
+          grep -q '^  version: ' SKILL.md
+      - name: Shell syntax
+        run: for f in tools/*.sh scripts/*.sh install.sh; do bash -n "$f"; done
+      - name: Linked files exist
+        run: |
+          grep -o '(references/[^)]*)' SKILL.md | tr -d '()' | while read f; do test -f "$f" || { echo "missing $f"; exit 1; }; done
+      - name: No AI traces in repo
+        run: |
+          ! git ls-files | grep -Ei '(^|/)(CLAUDE|AGENTS)\.md$|^\.claude/'
