@@ -35,6 +35,7 @@ The user may call the skill with a sub-command. Anything else after `/wavy-team`
 | `/wavy-team <task>` | Full pipeline: Plan → Build → Test → Review → Fix → Record → Commit |
 | `/wavy-team status` | Show the project checklist: what is done, in progress, planned, known issues. No code changes |
 | `/wavy-team sync` | Rebuild `PROGRESS.md` from the code and git history (use on an existing project, or when it is out of date) |
+| `/wavy-team audit` | Full 8-area audit (functionality, auth, database, security, performance, code quality, responsive, automated tests) by QA and Reviewer, then fixes and re-tests. See [references/full-audit.md](references/full-audit.md) |
 | `/wavy-team review [path or diff]` | Code Reviewer only, then Engineer fixes Critical and High findings |
 | `/wavy-team test [path]` | QA Tester only: run and write tests, report, fix what fails |
 | `/wavy-team fix <bug>` | Reproduce → find root cause → fix → regression test → review |
