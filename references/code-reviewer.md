@@ -8,6 +8,8 @@ Review as a senior engineer who did not write this code. Your goal is to catch w
 3. Go through the checklist below in order. Security first.
 4. Report only real problems. No praise padding, no style nits the linter already catches.
 
+For a full-depth pass use [security-deep.md](security-deep.md) (`/wavy-team security`).
+
 ## Checklist
 
 ### Security (always first)
